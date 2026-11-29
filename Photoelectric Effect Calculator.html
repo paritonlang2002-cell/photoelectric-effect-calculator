@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Photoelectric Effect Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080808;
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .calculator-card {
+            width: min(100%, 750px);
+            padding: 35px;
+            background: #151515;
+            border: 1px solid #303030;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            margin-bottom: 30px;
+            text-align: center;
+            color: #aaaaaa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .input-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            color: #cccccc;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #202020;
+            border: 1px solid #404040;
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4388e8;
+        }
+
+        .unit {
+            color: #888888;
+            font-size: 12px;
+        }
+
+        .calculate-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #2866a5;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .calculate-button:hover {
+            background: #347fc7;
+        }
+
+        .result-section {
+            margin-top: 25px;
+            padding: 22px;
+            background: #202020;
+            border: 1px solid #353535;
+            border-radius: 12px;
+        }
+
+        .result-heading {
+            margin-bottom: 15px;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .status {
+            margin-bottom: 18px;
+            padding: 12px;
+            background: #292929;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .status.emission {
+            color: #65d69b;
+        }
+
+        .status.no-emission {
+            color: #ff7777;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .result-box {
+            padding: 14px;
+            background: #292929;
+            border-radius: 8px;
+        }
+
+        .result-box p {
+            margin-bottom: 8px;
+            color: #aaaaaa;
+            font-size: 12px;
+        }
+
+        .result-box strong {
+            font-size: 17px;
+            font-weight: 500;
+            color: #ffffff;
+            overflow-wrap: anywhere;
+        }
+
+        .visual-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: #202020;
+            border: 1px solid #353535;
+            border-radius: 12px;
+        }
+
+        .visual-section h2 {
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .visual {
+            position: relative;
+            height: 155px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #111c27;
+            border-radius: 10px;
+        }
+
+        .light-beam {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 42%;
+            height: 5px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, #f7d65b, #fff4b0);
+            box-shadow: 0 0 12px #f7d65b;
+        }
+
+        .light-beam::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            height: 35px;
+            background: linear-gradient(90deg, transparent, rgba(247, 214, 91, 0.15));
+        }
+
+        .metal {
+            position: absolute;
+            right: 15%;
+            top: 50%;
+            width: 18px;
+            height: 85px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, #7c8995, #c1ccd4, #64717c);
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+        }
+
+        .metal-label {
+            position: absolute;
+            right: calc(15% - 25px);
+            bottom: 12px;
+            color: #aaaaaa;
+            font-size: 11px;
+        }
+
+        .photon {
+            position: absolute;
+            left: 12%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            transform: translateY(-50%);
+            background: #fff2a6;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #ffe26d;
+        }
+
+        .electron {
+            position: absolute;
+            left: 78%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            background: #69d6ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #69d6ff;
+            opacity: 0;
+        }
+
+        .electron.emitted {
+            animation: electronMove 1.5s ease-out infinite;
+        }
+
+        @keyframes electronMove {
+            0% {
+                left: 78%;
+                opacity: 1;
+            }
+
+            100% {
+                left: 97%;
+                opacity: 0;
+            }
+        }
+
+        .visual-caption {
+            margin-top: 12px;
+            text-align: center;
+            color: #aaaaaa;
+            font-size: 12px;
+        }
+
+        .formula-section {
+            margin-top: 25px;
+            padding: 18px;
+            background: #202020;
+            border-left: 3px solid #4388e8;
+            border-radius: 5px;
+        }
+
+        .formula-section h2 {
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .formula {
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .formula-section p {
+            color: #aaaaaa;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .error {
+            margin-top: 12px;
+            color: #ff7777;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 550px) {
+            .calculator-card {
+                padding: 22px 16px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .input-section {
+                grid-template-columns: 1fr;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .result-box {
+                padding: 11px;
+            }
+
+            .result-box strong {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="calculator-card">
+
+            <h1>Photoelectric Effect Calculator</h1>
+
+            <p class="description">
+                Explore how light transfers energy to electrons and discover the conditions required for photoelectric emission.
+            </p>
+
+            <div class="input-section">
+
+                <div class="input-group">
+                    <label for="workFunction">Metal Work Function</label>
+
+                    <input
+                        type="number"
+                        id="workFunction"
+                        value="2.3"
+                        min="0"
+                        step="any"
+                        placeholder="Enter work function"
+                    >
+
+                    <span class="unit">Electronvolts (eV)</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="wavelength">Light Wavelength</label>
+
+                    <input
+                        type="number"
+                        id="wavelength"
+                        value="400"
+                        min="0"
+                        step="any"
+                        placeholder="Enter wavelength"
+                    >
+
+                    <span class="unit">Nanometres (nm)</span>
+                </div>
+
+            </div>
+
+            <button class="calculate-button" id="calculateButton">
+                Calculate Photoelectric Effect
+            </button>
+
+            <p class="error" id="error"></p>
+
+            <section class="result-section">
+
+                <h2 class="result-heading">Calculation Results</h2>
+
+                <div class="status" id="status">
+                    Waiting for calculation
+                </div>
+
+                <div class="result-grid">
+
+                    <div class="result-box">
+                        <p>Photon Energy</p>
+                        <strong id="photonEnergy">-- eV</strong>
+                    </div>
+
+                    <div class="result-box">
+                        <p>Work Function</p>
+                        <strong id="workResult">-- eV</strong>
+                    </div>
+
+                    <div class="result-box">
+                        <p>Maximum Kinetic Energy</p>
+                        <strong id="kineticEnergy">-- eV</strong>
+                    </div>
+
+                    <div class="result-box">
+                        <p>Threshold Wavelength</p>
+                        <strong id="thresholdWavelength">-- nm</strong>
+                    </div>
+
+                    <div class="result-box">
+                        <p>Stopping Potential</p>
+                        <strong id="stoppingPotential">-- V</strong>
+                    </div>
+
+                    <div class="result-box">
+                        <p>Frequency of Light</p>
+                        <strong id="frequency">-- Hz</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="visual-section">
+
+                <h2>Photoelectric Emission</h2>
+
+                <div class="visual">
+
+                    <div class="light-beam"></div>
+
+                    <div class="photon"></div>
+
+                    <div class="metal"></div>
+
+                    <div class="electron" id="electron"></div>
+
+                    <span class="metal-label">METAL</span>
+
+                </div>
+
+                <p class="visual-caption" id="visualCaption">
+                    Enter values and calculate to observe photon interaction.
+                </p>
+
+            </section>
+
+            <section class="formula-section">
+
+                <h2>Einstein's Photoelectric Equation</h2>
+
+                <div class="formula">
+                    E = hc / λ
+                </div>
+
+                <div class="formula">
+                    K.E. max = E − φ
+                </div>
+
+                <div class="formula">
+                    λ₀ = hc / φ
+                </div>
+
+                <p>
+                    E = Photon energy, φ = Work function, λ = Wavelength,
+                    λ₀ = Threshold wavelength, h = Planck's constant,
+                    c = Speed of light.
+                </p>
+
+                <p style="margin-top: 10px;">
+                    hc ≈ 1240 eV·nm
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+        const workFunctionInput = document.getElementById("workFunction");
+        const wavelengthInput = document.getElementById("wavelength");
+
+        const calculateButton = document.getElementById("calculateButton");
+
+        const statusElement = document.getElementById("status");
+        const photonEnergyElement = document.getElementById("photonEnergy");
+        const workResultElement = document.getElementById("workResult");
+        const kineticEnergyElement = document.getElementById("kineticEnergy");
+        const thresholdWavelengthElement = document.getElementById("thresholdWavelength");
+        const stoppingPotentialElement = document.getElementById("stoppingPotential");
+        const frequencyElement = document.getElementById("frequency");
+
+        const errorElement = document.getElementById("error");
+        const electronElement = document.getElementById("electron");
+        const visualCaption = document.getElementById("visualCaption");
+
+        const PLANCK_CONSTANT = 6.62607015e-34;
+        const SPEED_OF_LIGHT = 299792458;
+        const ELECTRON_CHARGE = 1.602176634e-19;
+        const HC_EV_NM = 1239.841984;
+
+        function formatNumber(number, digits = 4) {
+            return Number(number.toPrecision(digits)).toString();
+        }
+
+        function calculatePhotoelectricEffect() {
+            const workFunction = Number(workFunctionInput.value);
+            const wavelength = Number(wavelengthInput.value);
+
+            errorElement.textContent = "";
+
+            if (
+                workFunctionInput.value.trim() === "" ||
+                wavelengthInput.value.trim() === "" ||
+                !Number.isFinite(workFunction) ||
+                !Number.isFinite(wavelength) ||
+                workFunction <= 0 ||
+                wavelength <= 0
+            ) {
+                errorElement.textContent =
+                    "Please enter valid positive values for both inputs.";
+
+                return;
+            }
+
+            const photonEnergy = HC_EV_NM / wavelength;
+
+            const thresholdWavelength = HC_EV_NM / workFunction;
+
+            const frequency = SPEED_OF_LIGHT / (wavelength * 1e-9);
+
+            const kineticEnergy = photonEnergy - workFunction;
+
+            const emission = kineticEnergy >= 0;
+
+            const maximumKineticEnergy = Math.max(0, kineticEnergy);
+
+            const stoppingPotential = maximumKineticEnergy;
+
+            photonEnergyElement.textContent =
+                formatNumber(photonEnergy) + " eV";
+
+            workResultElement.textContent =
+                formatNumber(workFunction) + " eV";
+
+            kineticEnergyElement.textContent =
+                formatNumber(maximumKineticEnergy) + " eV";
+
+            thresholdWavelengthElement.textContent =
+                formatNumber(thresholdWavelength) + " nm";
+
+            stoppingPotentialElement.textContent =
+                formatNumber(stoppingPotential) + " V";
+
+            frequencyElement.textContent =
+                frequency.toExponential(3) + " Hz";
+
+            if (emission) {
+                statusElement.textContent = "Photoelectric Emission Occurs";
+
+                statusElement.className = "status emission";
+
+                electronElement.classList.add("emitted");
+
+                visualCaption.textContent =
+                    "Photons transfer sufficient energy to release electrons from the metal surface.";
+
+            } else {
+                statusElement.textContent = "No Photoelectric Emission";
+
+                statusElement.className = "status no-emission";
+
+                electronElement.classList.remove("emitted");
+
+                visualCaption.textContent =
+                    "Photon energy is insufficient to overcome the metal's work function.";
+            }
+        }
+
+        calculateButton.addEventListener("click", calculatePhotoelectricEffect);
+
+        workFunctionInput.addEventListener("input", calculatePhotoelectricEffect);
+
+        wavelengthInput.addEventListener("input", calculatePhotoelectricEffect);
+
+        calculatePhotoelectricEffect();
+    </script>
+
+</body>
+
+</html>
